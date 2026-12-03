@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bsm447-odev-B231210048",
+    "name": "Element Rehberi",
     "slug": "bsm447-odev-B231210048",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.b231210048.elementrehberi",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
