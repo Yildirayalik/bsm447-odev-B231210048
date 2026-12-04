@@ -1,20 +1,49 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import ListScreen from './src/screens/ListScreen';
+import DetailScreen from './src/screens/DetailScreen';
+import SavedScreen from './src/screens/SavedScreen';
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+// Alt sekmeler: Liste ve Kaydedilenler
+function Tabs() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Tab.Navigator screenOptions={{ tabBarActiveTintColor: '#3949AB' }}>
+      <Tab.Screen
+        name="Liste"
+        component={ListScreen}
+        options={{
+          title: 'Elementler',
+          tabBarIcon: ({ size }) => <Text style={{ fontSize: size }}>🧪</Text>,
+        }}
+      />
+      <Tab.Screen
+        name="Kaydedilenler"
+        component={SavedScreen}
+        options={{
+          tabBarIcon: ({ size }) => <Text style={{ fontSize: size }}>⭐</Text>,
+        }}
+      />
+    </Tab.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+// Stack: sekmeler en altta, Detay ekranı onların üstünde açılır.
+export default function App() {
+  return (
+    <>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Sekmeler" component={Tabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Detay" component={DetailScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+      <StatusBar style="dark" />
+    </>
+  );
+}
