@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { fetchElements } from '../api';
+import ElementRow from '../components/ElementRow';
 
 export default function ListScreen({ navigation }) {
   const [elements, setElements] = useState([]);
@@ -55,14 +56,10 @@ export default function ListScreen({ navigation }) {
         data={elements}
         keyExtractor={(item) => String(item.number)}
         renderItem={({ item }) => (
-          <Pressable
-            style={styles.row}
+          <ElementRow
+            element={item}
             onPress={() => navigation.navigate('Detay', { element: item })}
-          >
-            <Text style={styles.rowText}>
-              {item.number}. {item.name} ({item.symbol})
-            </Text>
-          </Pressable>
+          />
         )}
       />
     </View>
@@ -73,16 +70,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F2F3F8',
-  },
-  row: {
-    backgroundColor: '#fff',
-    padding: 14,
-    marginHorizontal: 12,
-    marginVertical: 4,
-    borderRadius: 8,
-  },
-  rowText: {
-    fontSize: 16,
   },
   center: {
     flex: 1,
