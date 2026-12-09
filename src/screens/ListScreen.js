@@ -5,6 +5,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { fetchElements } from '../api';
@@ -14,6 +15,7 @@ export default function ListScreen({ navigation }) {
   const [elements, setElements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
 
   // Veriyi API'den çeker; hata olursa mesajı state'e yazar.
   function loadData() {
@@ -29,6 +31,15 @@ export default function ListScreen({ navigation }) {
   useEffect(() => {
     loadData();
   }, []);
+
+  // Arama büyük/küçük harfe duyarsız: iki taraf da küçük harfe çevrilir.
+  // Ada ya da sembole göre arar (ör. "oxy" veya "na").
+  const query = search.trim().toLowerCase();
+  const filtered = elements.filter(
+    (element) =>
+      element.name.toLowerCase().includes(query) ||
+      element.symbol.toLowerCase().includes(query)
+  );
 
   if (loading) {
     return (
@@ -52,8 +63,16 @@ export default function ListScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      <TextInput
+        style={styles.search}
+        placeholder="Element ara (ad veya sembol)"
+        value={search}
+        onChangeText={setSearch}
+        autoCorrect={false}
+      />
+
       <FlatList
-        data={elements}
+        data={filtered}
         keyExtractor={(item) => String(item.number)}
         renderItem={({ item }) => (
           <ElementRow
@@ -96,5 +115,14 @@ const styles = StyleSheet.create({
   retryText: {
     color: '#fff',
     fontWeight: 'bold',
+  },
+  search: {
+    backgroundColor: '#fff',
+    margin: 12,
+    marginBottom: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    fontSize: 16,
   },
 });
