@@ -71,6 +71,9 @@ export default function ListScreen({ navigation }) {
         autoCorrect={false}
       />
 
+      {/* Ek kural 3: kayıt sayısı aramayla birlikte güncellenir */}
+      <Text style={styles.count}>{filtered.length} kayıt</Text>
+
       <FlatList
         data={filtered}
         keyExtractor={(item) => String(item.number)}
@@ -80,6 +83,8 @@ export default function ListScreen({ navigation }) {
             onPress={() => navigation.navigate('Detay', { element: item })}
           />
         )}
+        // Ek kural 3: arama sonucu boşsa bu yazı görünür
+        ListEmptyComponent={<Text style={styles.empty}>Sonuç bulunamadı</Text>}
       />
     </View>
   );
@@ -124,5 +129,17 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     fontSize: 16,
+  },
+  count: {
+    marginHorizontal: 16,
+    marginBottom: 4,
+    color: '#616161',
+    fontWeight: '600',
+  },
+  empty: {
+    textAlign: 'center',
+    marginTop: 40,
+    fontSize: 16,
+    color: '#757575',
   },
 });
