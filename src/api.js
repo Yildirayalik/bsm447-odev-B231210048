@@ -1,17 +1,50 @@
-// K10 Periyodik Tablo - veri GitHub'daki tek bir JSON dosyasından çekilir.
-const API_URL =
-  'https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json';
+import { StatusBar } from 'expo-status-bar';
+import { Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import ListScreen from './src/screens/ListScreen';
+import DetailScreen from './src/screens/DetailScreen';
+import SavedScreen from './src/screens/SavedScreen';
+import { SavedProvider } from './src/SavedContext';
 
-// Varyant a: sadece 1., 2. ve 3. periyottaki elementler (toplam 18 element).
-export async function fetchElements() {
-  const response = await fetch(API_URL);
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
 
-  if (!response.ok) {
-    throw new Error('Sunucu hatası: ' + response.status);
-  }
+// Alt sekmeler: Liste ve Kaydedilenler
+function Tabs() {
+  return (
+    <Tab.Navigator screenOptions={{ tabBarActiveTintColor: '#3949AB' }}>
+      <Tab.Screen
+        name="Liste"
+        component={ListScreen}
+        options={{
+          title: 'Elementler',
+          tabBarIcon: ({ size }) => <Text style={{ fontSize: size }}>🧪</Text>,
+        }}
+      />
+      <Tab.Screen
+        name="Kaydedilenler"
+        component={SavedScreen}
+        options={{
+          tabBarIcon: ({ size }) => <Text style={{ fontSize: size }}>⭐</Text>,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
 
-  const data = await response.json();
-
-  // Dosyadaki tüm elementler data.elements dizisinde; periyoda göre süzüyoruz.
-  return data.elements.filter((element) => element.period >= 1 && element.period <= 3);
+// Stack: sekmeler en altta, Detay ekranı onların üstünde açılır.
+export default function App() {
+  return (
+    <SavedProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Sekmeler" component={Tabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Detay" component={DetailScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+      <StatusBar style="dark" />
+    </SavedProvider>
+  );
 }

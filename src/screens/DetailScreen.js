@@ -1,11 +1,14 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { getCategory, getPhase } from '../categories';
+import { useSaved } from '../SavedContext';
 
 // Detay ekranı, elementi navigasyon parametresiyle (route.params) alır.
 export default function DetailScreen({ route }) {
   const { element } = route.params;
+  const { isSaved, toggleSaved } = useSaved();
 
   const category = getCategory(element.category);
+  const saved = isSaved(element.number);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -30,6 +33,14 @@ export default function DetailScreen({ route }) {
         <Text style={styles.summary}>{element.summary}</Text>
       </View>
 
+      <Pressable
+        style={[styles.button, saved && styles.buttonRemove]}
+        onPress={() => toggleSaved(element)}
+      >
+        <Text style={styles.buttonText}>
+          {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        </Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -111,5 +122,20 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: '#424242',
+  },
+  button: {
+    backgroundColor: '#3949AB',
+    padding: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  buttonRemove: {
+    backgroundColor: '#C62828',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
