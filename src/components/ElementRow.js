@@ -2,6 +2,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { getCategory } from '../categories';
 
 // Listede ve Kaydedilenler'de kullanılan tek bir element satırı.
+// Listede ve Kaydedilenler'de kullanılan tek bir element satırı.
+// Listede ve Kaydedilenler'de kullanılan tek bir element satırı.
+
 export default function ElementRow({ element, onPress }) {
   const category = getCategory(element.category);
 
